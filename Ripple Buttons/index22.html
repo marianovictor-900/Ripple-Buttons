@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Ripple Buttons</title>
+  <link rel="stylesheet" href="style22.css">
+</head>
+
+<body>
+
+  <div class="btn-container">
+    <a class="btn primary" href="#">Clique</a>
+    <a class="btn secondary" href="#">Ação</a>
+  </div>
+
+  <script>
+    const btns = document.querySelectorAll(".btn");
+
+    btns.forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+
+        const ripple = document.createElement("span");
+        ripple.classList.add("ripple");
+
+        btn.appendChild(ripple);
+
+        const x = e.clientX - btn.offsetLeft;
+        const y = e.clientY - btn.offsetTop;
+
+        ripple.style.left = x + "px";
+        ripple.style.top = y + "px";
+
+        setTimeout(() => {
+          ripple.remove();
+        }, 500);
+      });
+    });
+  </script>
+
+</body>
+</html>

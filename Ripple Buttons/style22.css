@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body{
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0f172a; /* NOVO FUNDO (dark moderno) */
+}
+
+.btn-container{
+  display: flex;
+  gap: 20px;
+}
+
+/* BOTÃO BASE */
+.btn{
+  position: relative;
+  padding: 14px 40px;
+  border-radius: 50px;
+  color: #fff;
+  font-size: 20px;
+  text-decoration: none;
+  overflow: hidden;
+  transition: 0.3s;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+/* VARIAÇÕES */
+.btn.primary{
+  background: linear-gradient(135deg, #22c55e, #4ade80);
+}
+
+.btn.secondary{
+  background: linear-gradient(135deg, #06b6d4, #3b82f6);
+}
+
+/* HOVER */
+.btn:hover{
+  transform: translateY(-3px);
+}
+
+/* RIPPLE */
+.ripple{
+  position: absolute;
+  background: rgba(255,255,255,0.6);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  animation: ripple-effect 0.5s linear;
+}
+
+/* ANIMAÇÃO */
+@keyframes ripple-effect {
+  0%{
+    width: 0;
+    height: 0;
+    opacity: 0.5;
+  }
+  100%{
+    width: 300px;
+    height: 300px;
+    opacity: 0;
+  }
+}
